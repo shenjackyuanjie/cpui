@@ -2,6 +2,12 @@
 
 All notable changes to CPUI are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The [versioning policy](https://cpui.io/guides/versioning/) defines breaking changes and how APIs are deprecated.
 
+## [Unreleased]
+
+### Added
+
+- `Ui::set_wheel_scroll_multiplier` 可按窗口调整滚轮整格滚动距离，不改变触控板、缩放或程序控制的滚动。
+
 ## [0.4.0] - 2026-12-17
 
 Subtree `scale` and `translate`, frame timing and focus inspectors, richer text layout for right-to-left and wrapped text, a batch of widget and input fixes, and X11 windows that draw completely over `ssh -X`.

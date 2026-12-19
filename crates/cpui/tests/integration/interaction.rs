@@ -624,6 +624,29 @@ fn wheel_notches_glide_and_a_press_stops_them_where_they_are() {
 }
 
 #[test]
+fn wheel_multiplier_only_changes_notch_scrolling() {
+    struct Faster(Rows);
+
+    impl App for Faster {
+        fn ui(&mut self, ui: &mut Ui<'_>) {
+            ui.set_wheel_scroll_multiplier(1.25);
+            self.0.ui(ui);
+        }
+    }
+
+    let mut h = large(Faster(Rows {
+        count: 1000,
+        built: Vec::new(),
+        offset: 0.0,
+    }));
+    h.ctx.input.scroll_notches = true;
+    h.scroll_at((100.0, 100.0), 0.0, 40.0);
+    assert_eq!(h.app.0.offset, 50.0);
+    h.scroll_at((100.0, 100.0), 0.0, 40.0);
+    assert_eq!(h.app.0.offset, 90.0);
+}
+
+#[test]
 fn fling_stops_at_the_edge() {
     let mut f = flick();
     f.flick(-16.0, 10);

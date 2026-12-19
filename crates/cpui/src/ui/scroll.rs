@@ -158,6 +158,18 @@ fn thumb_of(state: &ScrollState, corner: bool) -> Option<(f32, f32, f32)> {
 }
 
 impl<'a> Ui<'a> {
+    /// 设置当前窗口以后每次鼠标滚轮整格滚动的距离倍率，默认 `1.0`。
+    ///
+    /// 仅影响滚动区域，不改变像素滚动、触摸、滚动条拖动或缩放输入。
+    /// 有限正数限制在 `0.25..=4.0`；其他值恢复默认。
+    pub fn set_wheel_scroll_multiplier(&mut self, factor: f32) {
+        self.ctx.wheel_scroll_multiplier = if factor.is_finite() && factor > 0.0 {
+            factor.clamp(0.25, 4.0)
+        } else {
+            1.0
+        };
+    }
+
     /// Returns whether the scroll area or list of `area` shows the end of its content, or all of
     /// it, as of the last layout: for example to offer a way to the newest messages when the
     /// user has scrolled away from them. An area not laid out yet is at its end.

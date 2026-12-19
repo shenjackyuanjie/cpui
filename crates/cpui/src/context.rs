@@ -620,6 +620,7 @@ pub struct Context {
     inertia: [Inertia; 2],
     /// The area each wheel or trackpad gesture scrolls, down and across, and when it last did.
     scroll_gesture: [Option<(Id, Instant)>; 2],
+    pub(crate) wheel_scroll_multiplier: f32,
     /// Widgets that asked for pinches, and the one this frame's pinch zooms.
     pub(crate) pinchers: Vec<Id>,
     pub(crate) pinched: Option<Id>,
@@ -964,6 +965,7 @@ impl Context {
             lists: IdMap::default(),
             inertia: Default::default(),
             scroll_gesture: [None; 2],
+            wheel_scroll_multiplier: 1.0,
             pinchers: Vec::new(),
             pinched: None,
             carets: IdMap::default(),

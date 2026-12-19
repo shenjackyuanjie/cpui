@@ -337,8 +337,14 @@ impl Context {
         } else {
             deltas.map(|delta| delta != 0.0)
         };
+        let wheel = self.input.scroll_notches && !touch;
+        let distance = if wheel {
+            self.wheel_scroll_multiplier
+        } else {
+            1.0
+        };
         // A wheel's notches glide, unless motion is off.
-        let glides = self.input.scroll_notches && !touch && self.theme.motion > 0.0;
+        let glides = wheel && self.theme.motion > 0.0;
         for axis in 0..2 {
             let (Some(id), delta) = (targets[axis], deltas[axis]) else {
                 continue;
@@ -347,7 +353,7 @@ impl Context {
                 continue;
             }
             let scale = self.scroll.get(&id).map_or(1.0, |s| s.transform.scale);
-            let delta = delta / scale;
+            let delta = delta * distance / scale;
             if !touch {
                 self.scroll_gesture[axis] = Some((id, now));
             }
